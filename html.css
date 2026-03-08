@@ -139,3 +139,93 @@
  strong::after {
      content:'</strong>' 
 }
+/* Show every element as block so tags appear line by line */
+* {
+  display: block;
+  font-family: monospace;
+  margin: 1em 0;
+  padding: 0;
+  text-decoration: none;
+}
+
+/* Keep inline elements inline */
+a, code, em, strong, span {
+  display: inline;
+}
+
+/* Preserve formatting inside style and blockquote */
+style, blockquote {
+  white-space: pre-wrap;
+}
+
+/* Show HTML tag names before and after elements */
+
+html::before { content: "<html>"; }
+html::after { content: "</html>"; }
+
+head::before { content: "<head>"; }
+head::after { content: "</head>"; }
+
+title::before { content: "<title>"; }
+title::after { content: "</title>"; }
+
+body::before { content: "<body>"; }
+body::after { content: "</body>"; }
+
+h1::before { content: "<h1>"; }
+h1::after { content: "</h1>"; }
+
+h2::before { content: "<h2>"; }
+h2::after { content: "</h2>"; }
+
+h3::before { content: "<h3>"; }
+h3::after { content: "</h3>"; }
+
+p::before { content: "<p>"; }
+p::after { content: "</p>"; }
+
+ul::before { content: "<ul>"; }
+ul::after { content: "</ul>"; }
+
+ol::before { content: "<ol>"; }
+ol::after { content: "</ol>"; }
+
+li::before { content: "<li>"; }
+li::after { content: "</li>"; }
+
+blockquote::before { content: "<blockquote>"; }
+blockquote::after { content: "</blockquote>"; }
+
+code::before { content: "<code>"; }
+code::after { content: "</code>"; }
+
+strong::before { content: "<strong>"; }
+strong::after { content: "</strong>"; }
+
+em::before { content: "<em>"; }
+em::after { content: "</em>"; }
+
+/* Show anchor tag with href */
+a[href]::before {
+  content: "<a href='" attr(href) "'>";
+}
+
+a::after {
+  content: "</a>";
+}
+
+/* Make tags slightly purple */
+*::before,
+*::after {
+  color: rgba(136,18,128,0.6);
+  font-weight: 200;
+}
+
+/* Improve readability */
+html {
+  max-width: 70ch;
+  margin: auto;
+  padding: 2ch;
+  font-size: 1.2em;
+  color: #333;
+}
